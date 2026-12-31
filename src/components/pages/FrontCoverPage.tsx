@@ -1,7 +1,7 @@
 import React from 'react';
 import { BookConfig } from '../../types';
 import { PageFrame } from './PageFrame';
-import { CrescentMoonSvg, LanternSvg, MosqueIllustrationSvg } from './SvgIllustrations';
+import { CoverIllustrationRenderer, CrescentMoonSvg, LanternSvg } from './SvgIllustrations';
 
 interface FrontCoverPageProps {
   config: BookConfig;
@@ -99,15 +99,22 @@ export const FrontCoverPage: React.FC<FrontCoverPageProps> = ({ config, studentN
         </div>
 
         {/* Center Illustration */}
-        <div className="relative z-10 flex items-center justify-center my-1 px-2">
+        <div className="relative z-10 flex items-center justify-center my-1 px-2 max-h-[62mm] overflow-hidden">
           {isMinimalis ? (
-            <div className="w-full max-w-[105mm] rounded-2xl border-2 border-slate-800 p-3 bg-slate-50/70 bw-bg-white flex flex-col items-center">
-              <CrescentMoonSvg className="w-10 h-10 mb-1" />
-              <MosqueIllustrationSvg className="w-full max-w-[92mm]" />
+            <div className="w-full max-w-[105mm] rounded-2xl border-2 border-slate-800 p-2.5 bg-slate-50/70 bw-bg-white flex flex-col items-center">
+              <CoverIllustrationRenderer
+                illustrationId={print.coverIllustration || 'masjid-ceria'}
+                customImageBase64={print.customCoverImageBase64}
+                className="w-full max-w-[92mm] max-h-[52mm]"
+              />
             </div>
           ) : (
-            <div className="w-full max-w-[112mm]">
-              <MosqueIllustrationSvg className="w-full" />
+            <div className="w-full max-w-[112mm] flex items-center justify-center">
+              <CoverIllustrationRenderer
+                illustrationId={print.coverIllustration || 'masjid-ceria'}
+                customImageBase64={print.customCoverImageBase64}
+                className="w-full max-h-[58mm]"
+              />
             </div>
           )}
         </div>

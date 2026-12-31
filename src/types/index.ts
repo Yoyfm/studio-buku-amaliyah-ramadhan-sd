@@ -2,6 +2,14 @@ export type GradePreset = 'low' | 'high';
 export type ColorMode = 'color' | 'bw';
 export type PrintFormat = 'a5' | 'a4' | 'booklet';
 export type CoverTheme = 'masjid-ceria' | 'lentera-malam' | 'minimalis-modern';
+export type CoverIllustrationId =
+  | 'masjid-ceria'
+  | 'anak-ngaji'
+  | 'lentera-bulan'
+  | 'bedug-ramadhan'
+  | 'sajian-berbuka'
+  | 'kaligrafi-ramadhan'
+  | 'custom';
 export type JournalDensity = 2 | 3;
 export type SermonDensity = 2 | 3;
 export type MazeDifficulty = 'easy' | 'medium' | 'hard';
@@ -74,6 +82,8 @@ export interface ContentConfig {
 export interface PrintConfig {
   format: PrintFormat;
   coverTheme: CoverTheme;
+  coverIllustration: CoverIllustrationId;
+  customCoverImageBase64: string;
   showFoldLine: boolean;
   colorMode: ColorMode;
 }

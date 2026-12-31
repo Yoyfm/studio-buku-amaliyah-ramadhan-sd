@@ -1,4 +1,5 @@
 import React from 'react';
+import { CoverIllustrationId } from '../../types';
 
 export const StarOutlineIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
   <svg
@@ -270,3 +271,286 @@ export const ColoringSceneSvg: React.FC<{ className?: string }> = ({ className =
     </text>
   </svg>
 );
+
+export const AnakNgajiIllustrationSvg: React.FC<{ className?: string }> = ({
+  className = 'w-full h-auto',
+}) => (
+  <svg viewBox="0 0 320 155" fill="none" className={className} aria-hidden="true">
+    {/* Soft circular backdrop */}
+    <circle cx="160" cy="82" r="66" fill="#CCFBF1" stroke="#0F766E" strokeWidth="2" strokeDasharray="5 4" className="bw-fill-white bw-stroke-black" />
+    {/* Sparkle stars */}
+    <polygon points="74 40 77 47 84 48 79 53 80 60 74 56 68 60 69 53 64 48 71 47" fill="#FBBF24" stroke="#0F766E" strokeWidth="1.6" className="bw-fill-white bw-stroke-black" />
+    <polygon points="248 42 251 49 258 50 253 55 254 62 248 58 242 62 243 55 238 50 245 49" fill="#FBBF24" stroke="#0F766E" strokeWidth="1.6" className="bw-fill-white bw-stroke-black" />
+
+    {/* Prayer Mat / Sajadah */}
+    <rect x="64" y="122" width="192" height="22" rx="10" fill="#14B8A6" stroke="#0F766E" strokeWidth="2.4" className="bw-fill-white bw-stroke-black" />
+    <line x1="84" y1="133" x2="236" y2="133" stroke="#CCFBF1" strokeWidth="2" strokeDasharray="6 4" className="bw-stroke-black" />
+
+    {/* Kid Left (Boy wearing Peci) */}
+    <circle cx="116" cy="64" r="19" fill="#FDE68A" stroke="#0F766E" strokeWidth="2.4" className="bw-fill-white bw-stroke-black" />
+    {/* Peci */}
+    <path d="M100 54C102 42 130 42 132 54H100Z" fill="#0F766E" stroke="#0F766E" strokeWidth="2.2" className="bw-fill-white bw-stroke-black" />
+    {/* Face */}
+    <circle cx="110" cy="64" r="2" fill="#0F766E" className="bw-stroke-black" />
+    <circle cx="122" cy="64" r="2" fill="#0F766E" className="bw-stroke-black" />
+    <path d="M111 72C114 76 118 76 121 72" stroke="#0F766E" strokeWidth="2" strokeLinecap="round" className="bw-stroke-black" />
+    {/* Body */}
+    <path d="M92 122C92 92 140 92 140 122H92Z" fill="#0D9488" stroke="#0F766E" strokeWidth="2.4" className="bw-fill-white bw-stroke-black" />
+    <line x1="116" y1="95" x2="116" y2="114" stroke="#FEF3C7" strokeWidth="2" className="bw-stroke-black" />
+
+    {/* Kid Right (Girl wearing Hijab) */}
+    <path d="M181 74C181 45 227 45 227 74V112H181V74Z" fill="#F59E0B" stroke="#0F766E" strokeWidth="2.4" className="bw-fill-white bw-stroke-black" />
+    <circle cx="204" cy="66" r="16" fill="#FDE68A" stroke="#0F766E" strokeWidth="2.2" className="bw-fill-white bw-stroke-black" />
+    <circle cx="199" cy="66" r="1.9" fill="#0F766E" className="bw-stroke-black" />
+    <circle cx="209" cy="66" r="1.9" fill="#0F766E" className="bw-stroke-black" />
+    <path d="M200 73C202.5 76.5 205.5 76.5 208 73" stroke="#0F766E" strokeWidth="1.9" strokeLinecap="round" className="bw-stroke-black" />
+    <path d="M180 122C180 94 228 94 228 122H180Z" fill="#FBBF24" stroke="#0F766E" strokeWidth="2.4" className="bw-fill-white bw-stroke-black" />
+
+    {/* Wooden Rehal (Book Stand) + Open Al-Qur'an in center */}
+    <path d="M140 124L160 106L180 124" stroke="#92400E" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" className="bw-stroke-black" />
+    <path d="M132 95L160 106L188 95L183 83L160 93L137 83L132 95Z" fill="#FFFBEB" stroke="#0F766E" strokeWidth="2.2" strokeLinejoin="round" className="bw-fill-white bw-stroke-black" />
+    <line x1="160" y1="93" x2="160" y2="106" stroke="#0F766E" strokeWidth="2" className="bw-stroke-black" />
+  </svg>
+);
+
+export const LenteraBulanIllustrationSvg: React.FC<{ className?: string }> = ({
+  className = 'w-full h-auto',
+}) => (
+  <svg viewBox="0 0 320 155" fill="none" className={className} aria-hidden="true">
+    {/* Decorative Arch */}
+    <path d="M40 144V74C40 24 280 24 280 74V144" stroke="#0F766E" strokeWidth="2.2" strokeDasharray="6 4" className="bw-stroke-black" />
+    {/* Soft clouds */}
+    <path d="M46 132C46 122 62 118 70 124C76 113 98 115 100 127C110 127 112 140 102 142H52C44 142 43 135 46 132Z" fill="#CCFBF1" stroke="#0F766E" strokeWidth="2" className="bw-fill-white bw-stroke-black" />
+    <path d="M214 132C214 122 230 118 238 124C244 113 266 115 268 127C278 127 280 140 270 142H220C212 142 211 135 214 132Z" fill="#CCFBF1" stroke="#0F766E" strokeWidth="2" className="bw-fill-white bw-stroke-black" />
+
+    {/* Center Golden Crescent */}
+    <path
+      d="M174 96C150 96 130 76 130 52C130 39 136 27 145 19C121 22 103 42 103 67C103 94 125 116 152 116C173 116 191 102 198 83C191 91 183 96 174 96Z"
+      fill="#FBBF24"
+      stroke="#0F766E"
+      strokeWidth="2.6"
+      className="bw-fill-white bw-stroke-black"
+    />
+
+    {/* Hanging Lantern 1 (Left) */}
+    <line x1="82" y1="8" x2="82" y2="38" stroke="#0F766E" strokeWidth="2.2" className="bw-stroke-black" />
+    <path d="M70 46C70 38 94 38 94 46H70Z" fill="#0F766E" stroke="#0F766E" strokeWidth="2" className="bw-fill-white bw-stroke-black" />
+    <path d="M66 46H98L102 82L82 96L62 82L66 46Z" fill="#FEF08A" stroke="#0F766E" strokeWidth="2.2" className="bw-fill-white bw-stroke-black" />
+    <line x1="82" y1="46" x2="82" y2="96" stroke="#0F766E" strokeWidth="1.6" className="bw-stroke-black" />
+
+    {/* Hanging Lantern 2 (Right) */}
+    <line x1="238" y1="8" x2="238" y2="34" stroke="#0F766E" strokeWidth="2.2" className="bw-stroke-black" />
+    <path d="M224 42C224 34 252 34 252 42H224Z" fill="#0F766E" stroke="#0F766E" strokeWidth="2" className="bw-fill-white bw-stroke-black" />
+    <path d="M220 42H256L261 84L238 100L215 84L220 42Z" fill="#FDE047" stroke="#0F766E" strokeWidth="2.2" className="bw-fill-white bw-stroke-black" />
+    <line x1="238" y1="42" x2="238" y2="100" stroke="#0F766E" strokeWidth="1.6" className="bw-stroke-black" />
+
+    {/* Twinkling Stars */}
+    <polygon points="184 30 187 38 196 39 189 45 191 54 184 49 177 54 179 45 172 39 181 38" fill="#F59E0B" stroke="#0F766E" strokeWidth="1.8" className="bw-fill-white bw-stroke-black" />
+    <polygon points="160 124 162 129 168 130 164 134 165 139 160 136 155 139 156 134 152 130 158 129" fill="#14B8A6" stroke="#0F766E" strokeWidth="1.5" className="bw-fill-white bw-stroke-black" />
+  </svg>
+);
+
+export const BedugRamadhanIllustrationSvg: React.FC<{ className?: string }> = ({
+  className = 'w-full h-auto',
+}) => (
+  <svg viewBox="0 0 320 155" fill="none" className={className} aria-hidden="true">
+    {/* Background Mosque Silhouette */}
+    <path d="M114 78C114 42 206 42 206 78H114Z" fill="#CCFBF1" stroke="#0F766E" strokeWidth="2" className="bw-fill-white bw-stroke-black" />
+    <line x1="160" y1="24" x2="160" y2="51" stroke="#0F766E" strokeWidth="2" className="bw-stroke-black" />
+    <circle cx="160" cy="20" r="4" fill="#FBBF24" stroke="#0F766E" strokeWidth="1.8" className="bw-fill-white bw-stroke-black" />
+
+    {/* Hanging Ketupat Left & Right */}
+    <line x1="56" y1="10" x2="56" y2="34" stroke="#0F766E" strokeWidth="2" className="bw-stroke-black" />
+    <polygon points="56 34 74 52 56 70 38 52" fill="#34D399" stroke="#0F766E" strokeWidth="2.2" className="bw-fill-white bw-stroke-black" />
+    <line x1="47" y1="43" x2="65" y2="61" stroke="#0F766E" strokeWidth="1.4" className="bw-stroke-black" />
+    <line x1="65" y1="43" x2="47" y2="61" stroke="#0F766E" strokeWidth="1.4" className="bw-stroke-black" />
+
+    <line x1="264" y1="10" x2="264" y2="34" stroke="#0F766E" strokeWidth="2" className="bw-stroke-black" />
+    <polygon points="264 34 282 52 264 70 246 52" fill="#FBBF24" stroke="#0F766E" strokeWidth="2.2" className="bw-fill-white bw-stroke-black" />
+    <line x1="255" y1="43" x2="273" y2="61" stroke="#0F766E" strokeWidth="1.4" className="bw-stroke-black" />
+    <line x1="273" y1="43" x2="255" y2="61" stroke="#0F766E" strokeWidth="1.4" className="bw-stroke-black" />
+
+    {/* Wooden Bedug Stand */}
+    <path d="M98 142L122 104M222 142L198 104M106 132H214" stroke="#78350F" strokeWidth="4" strokeLinecap="round" className="bw-stroke-black" />
+
+    {/* Bedug Drum Body */}
+    <path d="M106 66C140 58 180 58 214 66V116C180 124 140 124 106 116V66Z" fill="#0F766E" stroke="#0F172A" strokeWidth="2.6" className="bw-fill-white bw-stroke-black" />
+    {/* Decorative Rings */}
+    <path d="M132 62V120M188 62V120" stroke="#FBBF24" strokeWidth="2.6" className="bw-stroke-black" />
+    {/* Drumhead (Kulit Bedug) */}
+    <ellipse cx="106" cy="91" rx="14" ry="25" fill="#FEF3C7" stroke="#0F172A" strokeWidth="2.6" className="bw-fill-white bw-stroke-black" />
+    <ellipse cx="214" cy="91" rx="11" ry="25" fill="#FDE68A" stroke="#0F172A" strokeWidth="2.4" className="bw-fill-white bw-stroke-black" />
+
+    {/* Bedug Stick (Pemukul) */}
+    <line x1="58" y1="112" x2="96" y2="94" stroke="#78350F" strokeWidth="3.5" strokeLinecap="round" className="bw-stroke-black" />
+    <circle cx="98" cy="93" r="6" fill="#F59E0B" stroke="#0F172A" strokeWidth="2" className="bw-fill-white bw-stroke-black" />
+    {/* Sound waves */}
+    <path d="M74 74C78 70 84 70 88 74" stroke="#F59E0B" strokeWidth="2.2" strokeLinecap="round" className="bw-stroke-black" />
+    <path d="M68 66C76 59 88 59 96 66" stroke="#F59E0B" strokeWidth="2" strokeLinecap="round" className="bw-stroke-black" />
+
+    {/* Ground */}
+    <line x1="36" y1="144" x2="284" y2="144" stroke="#0F766E" strokeWidth="2.6" strokeLinecap="round" className="bw-stroke-black" />
+  </svg>
+);
+
+export const SajianBerbukaIllustrationSvg: React.FC<{ className?: string }> = ({
+  className = 'w-full h-auto',
+}) => (
+  <svg viewBox="0 0 320 155" fill="none" className={className} aria-hidden="true">
+    {/* Warm Crescent Sun/Moon Glow */}
+    <circle cx="160" cy="52" r="32" fill="#FEF3C7" stroke="#F59E0B" strokeWidth="2" strokeDasharray="4 4" className="bw-fill-white bw-stroke-black" />
+    <path d="M168 62C156 62 146 52 146 40C146 34 148 28 152 24C141 26 132 36 132 48C132 61 143 72 156 72C166 72 175 66 178 57C175 60 171 62 168 62Z" fill="#FBBF24" stroke="#0F766E" strokeWidth="2.2" className="bw-fill-white bw-stroke-black" />
+
+    {/* Moroccan Tea Pot (Teko) */}
+    <path d="M84 126C76 106 82 86 102 82C122 86 128 106 120 126H84Z" fill="#14B8A6" stroke="#0F766E" strokeWidth="2.4" className="bw-fill-white bw-stroke-black" />
+    <path d="M90 82C90 72 114 72 114 82H90Z" fill="#FBBF24" stroke="#0F766E" strokeWidth="2.2" className="bw-fill-white bw-stroke-black" />
+    <circle cx="102" cy="69" r="3.5" fill="#F59E0B" stroke="#0F766E" strokeWidth="1.8" className="bw-fill-white bw-stroke-black" />
+    {/* Spout & Handle */}
+    <path d="M122 96C134 92 138 82 144 76" stroke="#0F766E" strokeWidth="2.6" strokeLinecap="round" className="bw-stroke-black" />
+    <path d="M82 92C68 92 68 114 82 116" stroke="#0F766E" strokeWidth="2.6" strokeLinecap="round" className="bw-stroke-black" />
+
+    {/* Bowl of Dates (Kurma) */}
+    <path d="M148 116H216C212 132 198 138 182 138C166 138 152 132 148 116Z" fill="#F59E0B" stroke="#0F766E" strokeWidth="2.4" className="bw-fill-white bw-stroke-black" />
+    {/* Sweet Dates */}
+    <ellipse cx="166" cy="112" rx="9" ry="5.5" transform="rotate(-15 166 112)" fill="#92400E" stroke="#0F172A" strokeWidth="1.8" className="bw-fill-white bw-stroke-black" />
+    <ellipse cx="182" cy="109" rx="9" ry="5.5" fill="#78350F" stroke="#0F172A" strokeWidth="1.8" className="bw-fill-white bw-stroke-black" />
+    <ellipse cx="198" cy="112" rx="9" ry="5.5" transform="rotate(15 198 112)" fill="#92400E" stroke="#0F172A" strokeWidth="1.8" className="bw-fill-white bw-stroke-black" />
+    <ellipse cx="174" cy="101" rx="8" ry="5" transform="rotate(10 174 101)" fill="#78350F" stroke="#0F172A" strokeWidth="1.8" className="bw-fill-white bw-stroke-black" />
+    <ellipse cx="190" cy="101" rx="8" ry="5" transform="rotate(-10 190 101)" fill="#92400E" stroke="#0F172A" strokeWidth="1.8" className="bw-fill-white bw-stroke-black" />
+
+    {/* Glass of Water / Sweet Drink */}
+    <path d="M234 94H260L256 136H238L234 94Z" fill="#CCFBF1" stroke="#0F766E" strokeWidth="2.4" strokeLinejoin="round" className="bw-fill-white bw-stroke-black" />
+    <path d="M236 108H258L256 134H238L236 108Z" fill="#38BDF8" fillOpacity="0.45" className="bw-fill-white" />
+    <line x1="250" y1="78" x2="246" y2="112" stroke="#F59E0B" strokeWidth="2.4" strokeLinecap="round" className="bw-stroke-black" />
+
+    {/* Tray Table Line */}
+    <rect x="44" y="138" width="232" height="8" rx="4" fill="#0F766E" stroke="#0F172A" strokeWidth="2" className="bw-fill-white bw-stroke-black" />
+  </svg>
+);
+
+export const KaligrafiRamadhanIllustrationSvg: React.FC<{ className?: string }> = ({
+  className = 'w-full h-auto',
+}) => (
+  <svg viewBox="0 0 320 155" fill="none" className={className} aria-hidden="true">
+    {/* 8-Point Islamic Star (Rub el Hizb) Ornament */}
+    <rect
+      x="104"
+      y="21"
+      width="112"
+      height="112"
+      rx="10"
+      fill="#CCFBF1"
+      stroke="#0F766E"
+      strokeWidth="2.6"
+      className="bw-fill-white bw-stroke-black"
+    />
+    <rect
+      x="104"
+      y="21"
+      width="112"
+      height="112"
+      rx="10"
+      transform="rotate(45 160 77)"
+      fill="#FEF3C7"
+      stroke="#0F766E"
+      strokeWidth="2.6"
+      className="bw-fill-white bw-stroke-black"
+    />
+    <circle
+      cx="160"
+      cy="77"
+      r="49"
+      fill="#FFFFFF"
+      stroke="#0F766E"
+      strokeWidth="2.2"
+      className="bw-fill-white bw-stroke-black"
+    />
+    <circle
+      cx="160"
+      cy="77"
+      r="43"
+      fill="none"
+      stroke="#F59E0B"
+      strokeWidth="1.6"
+      strokeDasharray="4 3"
+      className="bw-stroke-black"
+    />
+
+    {/* Arabic Calligraphy Text */}
+    <text
+      x="160"
+      y="72"
+      textAnchor="middle"
+      fontSize="24"
+      fontWeight="700"
+      fill="#0F766E"
+      style={{ fontFamily: 'Amiri, serif' }}
+      className="bw-text-black"
+    >
+      رَمَضَان كَرِيم
+    </text>
+    <text
+      x="160"
+      y="98"
+      textAnchor="middle"
+      fontSize="10.5"
+      fontWeight="800"
+      letterSpacing="1.6"
+      fill="#B45309"
+      className="bw-text-black"
+    >
+      RAMADHAN KAREEM
+    </text>
+
+    {/* Side decorative crescents */}
+    <polygon points="56 68 59 75 66 76 61 81 62 88 56 84 50 88 51 81 46 76 53 75" fill="#FBBF24" stroke="#0F766E" strokeWidth="1.6" className="bw-fill-white bw-stroke-black" />
+    <polygon points="264 68 267 75 274 76 269 81 270 88 264 84 258 88 259 81 254 76 261 75" fill="#FBBF24" stroke="#0F766E" strokeWidth="1.6" className="bw-fill-white bw-stroke-black" />
+  </svg>
+);
+
+export const COVER_ILLUSTRATION_OPTIONS: Array<{
+  id: Exclude<CoverIllustrationId, 'custom'>;
+  name: string;
+  desc: string;
+}> = [
+  { id: 'masjid-ceria', name: 'Masjid Ceria', desc: 'Kubah masjid & menara ramah anak' },
+  { id: 'anak-ngaji', name: 'Anak Mengaji', desc: 'Siswa berpeci & berhijab baca Al-Qur’an' },
+  { id: 'lentera-bulan', name: 'Lentera & Bulan', desc: 'Bulan sabit emas, awan & 2 lentera' },
+  { id: 'bedug-ramadhan', name: 'Bedug & Ketupat', desc: 'Bedug masjid Nusantara & ketupat' },
+  { id: 'sajian-berbuka', name: 'Kurma Berbuka', desc: 'Teko teh, semangkuk kurma & bulan sabit' },
+  { id: 'kaligrafi-ramadhan', name: 'Kaligrafi Arab', desc: 'Bintang Islami & tulisan Ramadhan Kareem' },
+];
+
+export const CoverIllustrationRenderer: React.FC<{
+  illustrationId: CoverIllustrationId;
+  customImageBase64?: string;
+  className?: string;
+}> = ({ illustrationId, customImageBase64, className = 'w-full h-auto' }) => {
+  if (illustrationId === 'custom' && customImageBase64) {
+    return (
+      <div className="w-full h-full flex items-center justify-center">
+        <img
+          src={customImageBase64}
+          alt="Ilustrasi Sampul Kustom"
+          className="max-w-full max-h-[58mm] object-contain rounded-xl border border-slate-200/80 bw-border-black bg-white/80 p-1 shadow-xs"
+        />
+      </div>
+    );
+  }
+
+  switch (illustrationId) {
+    case 'anak-ngaji':
+      return <AnakNgajiIllustrationSvg className={className} />;
+    case 'lentera-bulan':
+      return <LenteraBulanIllustrationSvg className={className} />;
+    case 'bedug-ramadhan':
+      return <BedugRamadhanIllustrationSvg className={className} />;
+    case 'sajian-berbuka':
+      return <SajianBerbukaIllustrationSvg className={className} />;
+    case 'kaligrafi-ramadhan':
+      return <KaligrafiRamadhanIllustrationSvg className={className} />;
+    case 'masjid-ceria':
+    default:
+      return <MosqueIllustrationSvg className={className} />;
+  }
+};

@@ -134,6 +134,8 @@ export function createDefaultBookConfig(preset: GradePreset = 'low'): BookConfig
     print: {
       format: 'a5',
       coverTheme: 'masjid-ceria',
+      coverIllustration: 'masjid-ceria',
+      customCoverImageBase64: '',
       showFoldLine: true,
       colorMode: 'color',
     },

@@ -1,7 +1,7 @@
 import React from 'react';
 import { BookConfig } from '../../types';
 import { PageFrame } from './PageFrame';
-import { CrescentMoonSvg, LanternSvg, MosqueIllustrationSvg } from './SvgIllustrations';
+import { CoverIllustrationRenderer, CrescentMoonSvg, LanternSvg } from './SvgIllustrations';
 
 interface BackCoverPageProps {
   config: BookConfig;
@@ -81,8 +81,12 @@ export const BackCoverPage: React.FC<BackCoverPageProps> = ({ config }) => {
 
         {/* Bottom Silhouette & School Info */}
         <div className="relative z-10 w-full flex flex-col items-center gap-2 pb-1">
-          <div className="w-[74mm] opacity-90">
-            <MosqueIllustrationSvg className="w-full" />
+          <div className="w-[74mm] max-h-[36mm] opacity-90 flex items-center justify-center overflow-hidden">
+            <CoverIllustrationRenderer
+              illustrationId={print.coverIllustration || 'masjid-ceria'}
+              customImageBase64={print.customCoverImageBase64}
+              className="w-full max-h-[34mm]"
+            />
           </div>
 
           <div className="space-y-0.5">

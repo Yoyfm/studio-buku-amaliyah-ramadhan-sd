@@ -22,7 +22,11 @@ import {
   generateMissionsWithAi,
   generateWordSearchWordsWithAi,
 } from '../../engine/aiGenerator';
-import { compressLogoImage } from '../../engine/imageCompressor';
+import { compressCoverImage, compressLogoImage } from '../../engine/imageCompressor';
+import {
+  COVER_ILLUSTRATION_OPTIONS,
+  CoverIllustrationRenderer,
+} from '../pages/SvgIllustrations';
 import { CompiledBookOutput } from '../../engine/pageBuilder';
 import { generateWordSearch } from '../../engine/wordSearchGenerator';
 import {
@@ -52,6 +56,7 @@ export const EditorSidebar: React.FC<EditorSidebarProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<EditorTab>('identity');
   const [logoStatus, setLogoStatus] = useState<string>('');
+  const [coverImgStatus, setCoverImgStatus] = useState<string>('');
   const [aiBusy, setAiBusy] = useState<string | null>(null);
   const [aiMessage, setAiMessage] = useState<{ ok: boolean; text: string } | null>(null);
 
@@ -79,6 +84,25 @@ export const EditorSidebar: React.FC<EditorSidebarProps> = ({
       setLogoStatus(`Logo tersimpan (${kb} KB — aman di localStorage)`);
     } catch (err) {
       setLogoStatus(err instanceof Error ? err.message : 'Gagal memuat logo.');
+    }
+  };
+
+  const handleCoverImageUpload = async (file: File) => {
+    setCoverImgStatus('Mengompresi gambar sampul...');
+    try {
+      const base64 = await compressCoverImage(file, 720);
+      onChange((prev) => ({
+        ...prev,
+        print: {
+          ...prev.print,
+          coverIllustration: 'custom',
+          customCoverImageBase64: base64,
+        },
+      }));
+      const kb = Math.round((base64.length * 3) / 4 / 1024);
+      setCoverImgStatus(`Gambar sampul tersimpan (${kb} KB — tajam untuk cetak A5/A4)`);
+    } catch (err) {
+      setCoverImgStatus(err instanceof Error ? err.message : 'Gagal memuat gambar sampul.');
     }
   };
 
@@ -1324,6 +1348,145 @@ export const EditorSidebar: React.FC<EditorSidebarProps> = ({
                     </div>
                   </button>
                 ))}
+              </div>
+            </section>
+
+            {/* Cover Center Illustration Picker + Custom Upload */}
+            <section className="space-y-3 pt-4 border-t border-slate-200">
+              <div className="flex items-center justify-between">
+                <h2 className="text-xs font-black uppercase tracking-wider text-teal-800">
+                  Gambar Ilustrasi Sampul
+                </h2>
+                <span className="text-[10px] font-bold text-slate-500">
+                  6 Pilihan + Upload File
+                </span>
+              </div>
+
+              {/* 6 Curated Child-Friendly Vector Illustrations */}
+              <div className="grid grid-cols-2 gap-2">
+                {COVER_ILLUSTRATION_OPTIONS.map((opt) => {
+                  const active = (config.print.coverIllustration || 'masjid-ceria') === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() =>
+                        onChange((prev) => ({
+                          ...prev,
+                          print: { ...prev.print, coverIllustration: opt.id },
+                        }))
+                      }
+                      className={`rounded-xl border-2 p-2 text-left transition flex flex-col gap-1.5 ${
+                        active
+                          ? 'border-teal-700 bg-teal-50/80 shadow-2xs'
+                          : 'border-slate-200 bg-white hover:bg-slate-50'
+                      }`}
+                    >
+                      <div className="w-full h-16 rounded-lg bg-slate-50 border border-slate-200/80 p-1 flex items-center justify-center overflow-hidden">
+                        <CoverIllustrationRenderer
+                          illustrationId={opt.id}
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
+                      <div>
+                        <div className="text-[11px] font-extrabold text-slate-900 leading-tight">
+                          {opt.name}
+                        </div>
+                        <div className="text-[9.5px] text-slate-500 leading-tight mt-0.5">
+                          {opt.desc}
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Upload Custom Cover Illustration File */}
+              <div
+                className={`rounded-xl border-2 p-3 space-y-2 transition ${
+                  config.print.coverIllustration === 'custom' && config.print.customCoverImageBase64
+                    ? 'border-teal-700 bg-teal-50/60'
+                    : 'border-dashed border-slate-300 bg-slate-50'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-extrabold text-slate-800">
+                    Upload Gambar / File Sendiri
+                  </span>
+                  {config.print.customCoverImageBase64 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onChange((prev) => ({
+                          ...prev,
+                          print: {
+                            ...prev.print,
+                            coverIllustration: 'masjid-ceria',
+                            customCoverImageBase64: '',
+                          },
+                        }));
+                        setCoverImgStatus('');
+                      }}
+                      className="text-[10px] font-bold text-rose-600 hover:underline"
+                    >
+                      Hapus Gambar
+                    </button>
+                  )}
+                </div>
+
+                <p className="text-[10px] text-slate-500 leading-snug">
+                  Ganti ilustrasi tengah sampul dengan gambar PNG, JPG, WebP, atau SVG milik Anda
+                  (otomatis dikompres agar tajam saat dicetak & ringan di browser).
+                </p>
+
+                <div className="flex items-center gap-3">
+                  {config.print.customCoverImageBase64 ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onChange((prev) => ({
+                          ...prev,
+                          print: { ...prev.print, coverIllustration: 'custom' },
+                        }))
+                      }
+                      className="w-16 h-12 rounded-lg bg-white border border-teal-400 p-0.5 overflow-hidden shrink-0"
+                      title="Klik untuk memakai gambar upload ini"
+                    >
+                      <img
+                        src={config.print.customCoverImageBase64}
+                        alt="Preview Sampul Kustom"
+                        className="w-full h-full object-contain"
+                      />
+                    </button>
+                  ) : (
+                    <div className="w-16 h-12 rounded-lg bg-white border border-dashed border-slate-300 flex items-center justify-center text-slate-400 shrink-0">
+                      <ImagePlus className="w-5 h-5" />
+                    </div>
+                  )}
+
+                  <label className="flex-1 cursor-pointer">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-800 hover:bg-slate-100 transition">
+                      <ImagePlus className="w-3.5 h-3.5 text-teal-700" />
+                      {config.print.customCoverImageBase64
+                        ? 'Ganti File Gambar'
+                        : 'Pilih File Gambar'}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) void handleCoverImageUpload(file);
+                        e.target.value = '';
+                      }}
+                    />
+                  </label>
+                </div>
+
+                {coverImgStatus && (
+                  <p className="text-[10px] font-semibold text-teal-800">{coverImgStatus}</p>
+                )}
               </div>
             </section>
           </div>
