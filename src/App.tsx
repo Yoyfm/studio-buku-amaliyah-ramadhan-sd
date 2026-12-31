@@ -224,61 +224,63 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="h-screen flex flex-col overflow-hidden bg-slate-100">
-      <TopBar
-        gradePreset={config.gradePreset}
-        colorMode={config.print.colorMode}
-        hasApiKey={Boolean(aiSettings.apiKey.trim())}
-        canInstallPwa={Boolean(deferredPrompt)}
-        onSelectPreset={handleSelectPreset}
-        onToggleColorMode={handleToggleColorMode}
-        onOpenApiKeyModal={() => setApiModalOpen(true)}
-        onExportJson={handleExportJson}
-        onImportJson={handleImportJson}
-        onResetDefault={handleResetDefault}
-        onOpenPrintModal={() => setPrintModalOpen(true)}
-        onInstallPwa={() => void handleInstallPwa()}
-      />
-
-      {/* Split-Screen Studio Workspace */}
-      <div className="no-print flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
-        <EditorSidebar
-          config={config}
-          aiSettings={aiSettings}
-          compiled={compiled}
-          onChange={setConfig}
+    <>
+      <div className="no-print h-screen flex flex-col overflow-hidden bg-slate-100">
+        <TopBar
+          gradePreset={config.gradePreset}
+          colorMode={config.print.colorMode}
+          hasApiKey={Boolean(aiSettings.apiKey.trim())}
+          canInstallPwa={Boolean(deferredPrompt)}
+          onSelectPreset={handleSelectPreset}
+          onToggleColorMode={handleToggleColorMode}
           onOpenApiKeyModal={() => setApiModalOpen(true)}
+          onExportJson={handleExportJson}
+          onImportJson={handleImportJson}
+          onResetDefault={handleResetDefault}
+          onOpenPrintModal={() => setPrintModalOpen(true)}
+          onInstallPwa={() => void handleInstallPwa()}
         />
-        <PreviewCanvas config={config} compiled={compiled} />
+
+        {/* Split-Screen Studio Workspace */}
+        <div className="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
+          <EditorSidebar
+            config={config}
+            aiSettings={aiSettings}
+            compiled={compiled}
+            onChange={setConfig}
+            onOpenApiKeyModal={() => setApiModalOpen(true)}
+          />
+          <PreviewCanvas config={config} compiled={compiled} />
+        </div>
+
+        {/* Modals */}
+        <ApiKeyModal
+          isOpen={apiModalOpen}
+          settings={aiSettings}
+          onClose={() => setApiModalOpen(false)}
+          onSave={handleSaveAiSettings}
+          onClear={handleClearAiSettings}
+        />
+
+        <PrintGuideModal
+          isOpen={printModalOpen}
+          config={config}
+          compiled={compiled}
+          onClose={() => setPrintModalOpen(false)}
+          onConfirmPrint={handleConfirmPrint}
+        />
+
+        {/* Toast Notification */}
+        {toast && (
+          <div className="fixed bottom-4 right-4 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xl border border-slate-700 max-w-sm">
+            {toast}
+          </div>
+        )}
       </div>
 
-      {/* Dedicated Print-Only Precision Container */}
+      {/* Dedicated Print-Only Precision Container (direct child of #root, outside h-screen/overflow-hidden) */}
       <PrintContainer config={config} compiled={compiled} />
-
-      {/* Modals */}
-      <ApiKeyModal
-        isOpen={apiModalOpen}
-        settings={aiSettings}
-        onClose={() => setApiModalOpen(false)}
-        onSave={handleSaveAiSettings}
-        onClear={handleClearAiSettings}
-      />
-
-      <PrintGuideModal
-        isOpen={printModalOpen}
-        config={config}
-        compiled={compiled}
-        onClose={() => setPrintModalOpen(false)}
-        onConfirmPrint={handleConfirmPrint}
-      />
-
-      {/* Toast Notification */}
-      {toast && (
-        <div className="no-print fixed bottom-4 right-4 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xl border border-slate-700 max-w-sm">
-          {toast}
-        </div>
-      )}
-    </div>
+    </>
   );
 };
 
