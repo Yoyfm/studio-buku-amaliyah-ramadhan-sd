@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Nunito', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+.font-arabic {
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+}
+
+/* =========================================================================
+   MODE HEMAT TINTA / B&W FOTOKOPI (.print-bw)
+   Strips colored fills to white, forces crisp black text/borders & line-art
+   ========================================================================= */
+.print-bw .book-page-a5,
+.print-bw .book-page-a5 * {
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+.print-bw .book-page-a5 {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+.print-bw .book-page-a5 .bw-bg-white,
+.print-bw .book-page-a5 [class*='bg-teal'],
+.print-bw .book-page-a5 [class*='bg-amber'],
+.print-bw .book-page-a5 [class*='bg-emerald'],
+.print-bw .book-page-a5 [class*='bg-indigo'],
+.print-bw .book-page-a5 [class*='bg-slate-50'],
+.print-bw .book-page-a5 [class*='bg-slate-100'] {
+  background-color: #ffffff !important;
+}
+
+.print-bw .book-page-a5 .bw-header {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 1.5px solid #000000 !important;
+}
+
+.print-bw .book-page-a5 .bw-badge {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 1.2px solid #000000 !important;
+}
+
+.print-bw .book-page-a5 .bw-text-black,
+.print-bw .book-page-a5 h1,
+.print-bw .book-page-a5 h2,
+.print-bw .book-page-a5 h3,
+.print-bw .book-page-a5 p,
+.print-bw .book-page-a5 span,
+.print-bw .book-page-a5 div,
+.print-bw .book-page-a5 td,
+.print-bw .book-page-a5 th {
+  color: #000000 !important;
+}
+
+.print-bw .book-page-a5 .bw-border-black,
+.print-bw .book-page-a5 [class*='border-teal'],
+.print-bw .book-page-a5 [class*='border-amber'],
+.print-bw .book-page-a5 [class*='border-slate-300'],
+.print-bw .book-page-a5 [class*='border-slate-400'],
+.print-bw .book-page-a5 [class*='border-slate-800'] {
+  border-color: #000000 !important;
+}
+
+.print-bw .book-page-a5 .bw-fill-white {
+  fill: #ffffff !important;
+}
+
+.print-bw .book-page-a5 .bw-stroke-black {
+  stroke: #000000 !important;
+}
+
+.print-bw .book-page-a5 .bw-svg-stroke {
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+/* =========================================================================
+   PRINT VISIBILITY & PRECISION MILLIMETER RULES
+   ========================================================================= */
+.print-only {
+  display: none;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    height: auto !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-sheet {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Critical: avoid stray blank page after the last sheet */
+  .print-sheet:not(:last-child) {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-sheet:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}

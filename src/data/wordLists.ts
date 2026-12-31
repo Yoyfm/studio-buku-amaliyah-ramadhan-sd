@@ -1,0 +1,61 @@
+export const WORD_SEARCH_LOW: string[] = [
+  'PUASA',
+  'SAHUR',
+  'SHALAT',
+  'MASJID',
+  'ZAKAT',
+  'INFAK',
+  'NGAJI',
+  'SABAR',
+];
+
+export const WORD_SEARCH_HIGH: string[] = [
+  'RAMADHAN',
+  'TARAWIH',
+  'TADARUS',
+  'MAGHRIB',
+  'SEDEKAH',
+  'ISTIGHFAR',
+  'MUHASABAH',
+  'SYAWAL',
+  'TAQWA',
+  'FITRAH',
+];
+
+export const SHORT_SURAH_LOW: string[] = [
+  'Al-Fatihah',
+  'An-Nas',
+  'Al-Falaq',
+  'Al-Ikhlas',
+  'Al-Lahab',
+  'An-Nasr',
+  'Al-Kafirun',
+  'Al-Kautsar',
+  'Al-Ma’un',
+  'Quraisy',
+  'Al-Fil',
+  'Al-Asr',
+  'At-Takatsur',
+  'Ad-Dhuha',
+];
+
+export const JUZ_30_HIGH: string[] = [
+  'An-Naba’',
+  'An-Nazi’at',
+  '‘Abasa',
+  'At-Takwir',
+  'Al-Infitar',
+  'Al-Mutaffifin',
+  'Al-Insyiqaq',
+  'Al-Buruj',
+  'At-Tariq',
+  'Al-A’la',
+  'Al-Ghasyiyah',
+  'Al-Fajr',
+  'Al-Balad',
+  'Asy-Syams',
+  'Al-Lail',
+  'Ad-Dhuha',
+  'Al-Insyirah',
+  'At-Tin',
+];
